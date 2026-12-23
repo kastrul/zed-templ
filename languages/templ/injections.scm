@@ -7,8 +7,24 @@
 ((script_block_text) @injection.content
   (#set! injection.language "javascript"))
 
-((script_element_text) @injection.content
+; The group captures all text around `{{ expr }}` in one match, so Zed parses it as one script.
+(script_element
+  (script_tag_start) @_tag
+  [
+    (script_element_text) @injection.content
+    (script_go_expression)
+  ]+
+  (#not-match? @_tag "\\stype\\s*=\\s*[\"'][^\"']*(json|importmap|speculationrules)")
   (#set! injection.language "javascript"))
+
+(script_element
+  (script_tag_start) @_tag
+  [
+    (script_element_text) @injection.content
+    (script_go_expression)
+  ]+
+  (#match? @_tag "\\stype\\s*=\\s*[\"'][^\"']*(json|importmap|speculationrules)")
+  (#set! injection.language "json"))
 
 ((style_element_text) @injection.content
   (#set! injection.language "css"))
@@ -31,6 +47,21 @@
       (interpreted_string_literal)
     ] @injection.content
     (#set! injection.language "regex")))
+
+((attribute
+  name: (attribute_name) @_name
+  value: (quoted_attribute_value
+    (attribute_value) @injection.content))
+  (#eq? @_name "style")
+  (#set! injection.language "css"))
+
+; DOM and htmx event handlers.
+((attribute
+  name: (attribute_name) @_name
+  value: (quoted_attribute_value
+    (attribute_value) @injection.content))
+  (#match? @_name "^(on[a-z]+$|hx-on[:-])")
+  (#set! injection.language "javascript"))
 
 ; Alpine attribute values as JavaScript.
 ((attribute
