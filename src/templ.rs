@@ -7,6 +7,7 @@ const ALPINE_SERVER_PATH: &str = "alpine-language-server.js";
 const ALPINE_SERVER_SOURCE: &str = include_str!("alpine-language-server.js");
 const GOPLS_PROXY_PATH: &str = "gopls-templ-proxy.js";
 const GOPLS_PROXY_SOURCE: &str = include_str!("gopls-templ-proxy.js");
+const TAILWIND_SERVER_ID: &str = "tailwindcss-language-server";
 const VERSION_DIR_PREFIX: &str = "templ-";
 
 fn binary_name(platform: zed::Os) -> &'static str {
@@ -179,6 +180,21 @@ impl zed::Extension for TemplExtension {
             .and_then(|lsp_settings| lsp_settings.settings.clone())
             .unwrap_or_default();
         Ok(Some(settings))
+    }
+
+    /// Tailwind ignores languages it does not know, unless they are mapped to a known one.
+    fn language_server_additional_workspace_configuration(
+        &mut self,
+        _language_server_id: &LanguageServerId,
+        target_language_server_id: &LanguageServerId,
+        _worktree: &zed::Worktree,
+    ) -> Result<Option<zed::serde_json::Value>> {
+        if target_language_server_id.as_ref() != TAILWIND_SERVER_ID {
+            return Ok(None);
+        }
+        Ok(Some(zed::serde_json::json!({
+            "tailwindCSS": { "includeLanguages": { "templ": "html" } }
+        })))
     }
 }
 

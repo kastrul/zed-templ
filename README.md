@@ -56,29 +56,13 @@ To enable Tailwind CSS class autocomplete in Templ files, add this to your Zed s
 {
   "languages": {
     "Templ": {
-      "language_servers": [
-        "templ",
-        "alpine",
-        "tailwindcss-language-server",
-        "vscode-html-language-server",
-        "emmet-language-server"
-      ]
-    }
-  },
-  "lsp": {
-    "tailwindcss-language-server": {
-      "settings": {
-        "includeLanguages": {
-          "templ": "html"
-        },
-        "experimental": {
-          "classRegex": ["class=\"([^\"]*)\"", "className=\"([^\"]*)\""]
-        }
-      }
+      "language_servers": ["tailwindcss-language-server", "..."]
     }
   }
 }
 ```
+
+The `"..."` keeps the default servers, such as `templ` and `alpine`. The extension tells Tailwind to treat Templ as HTML, so `includeLanguages` and `classRegex` settings are not needed for `class` attributes. Completion works in `class="..."` and in strings inside `class={ ... }`.
 
 ### Emmet Support
 Emmet works in Templ markup when `emmet-language-server` is enabled for the `Templ` language. Use it by typing abbreviations and pressing `tab`:
