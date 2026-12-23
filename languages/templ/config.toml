@@ -2,12 +2,16 @@ name = "Templ"
 grammar = "templ"
 path_suffixes = ["templ"]
 line_comments = ["// "]
+# templ keeps HTML comments in the generated output, but drops these.
+block_comment = { start = "/*", prefix = "* ", end = "*/", tab_size = 1 }
+wrap_characters = { start_prefix = "<", start_suffix = ">", end_prefix = "</", end_suffix = ">" }
 autoclose_before = ";:.,=}])>"
 brackets = [
     { start = "{", end = "}", close = true, newline = true },
     { start = "(", end = ")", close = true, newline = false },
     { start = "[", end = "]", close = true, newline = false },
-    { start = "<", end = ">", close = true, newline = false, not_in = [
+    # Zed adds the closing tag only when `>` is typed, so `<` must not insert it.
+    { start = "<", end = ">", close = false, newline = false, not_in = [
         "comment",
         "string",
     ] },
@@ -37,6 +41,12 @@ scope_opt_in_language_servers = [
     "vscode-html-language-server",
     "emmet-language-server",
 ]
+
+[jsx_tag_auto_close]
+open_tag_node_name = "tag_start"
+close_tag_node_name = "tag_end"
+jsx_element_node_name = "element"
+tag_name_node_name = "element_identifier"
 
 [overrides.default]
 opt_into_language_servers = [

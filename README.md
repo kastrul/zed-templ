@@ -74,6 +74,11 @@ If Emmet does not expand in `.templ` files:
 2. Keep `emmet-language-server` in `languages.Templ.language_servers`
 3. Restart Zed after changing language server settings
 
+### Tags and Comments
+- Typing `>` at the end of an opening tag adds the closing tag. To turn this off, set `"jsx_tag_auto_close": { "enabled": false }` for the `Templ` language.
+- `editor: wrap selections in tag` wraps the selected markup in a tag.
+- `editor: toggle block comments` uses `/* */`. templ leaves these comments out of the generated HTML.
+
 ### Alpine.js Support
 Alpine support works without configuration. If you set `languages.Templ.language_servers`, keep `"alpine"` in the list, because Zed disables servers that the list leaves out.
 
