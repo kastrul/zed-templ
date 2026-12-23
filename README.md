@@ -75,7 +75,6 @@ If Emmet does not expand in `.templ` files:
 3. Restart Zed after changing language server settings
 
 ### Tags and Comments
-- Typing `>` at the end of an opening tag adds the closing tag. To turn this off, set `"jsx_tag_auto_close": { "enabled": false }` for the `Templ` language.
 - `editor: wrap selections in tag` wraps the selected markup in a tag.
 - `editor: toggle block comments` uses `/* */`. templ leaves these comments out of the generated HTML.
 

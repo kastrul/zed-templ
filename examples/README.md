@@ -13,7 +13,7 @@ Recommended order:
 - `01-basic-templ.templ`: baseline check for ordinary Templ highlighting and Go expressions.
 - `02-dynamic-attribute-keys.templ`: verify highlighting stays correct after dynamic attribute key expressions.
 - `03-emmet-markup.templ`: try Emmet expansions like `section.hero`, `ul>li*3`, and `div.container>div.row>div.col` with `Tab`.
-- `03-emmet-markup.templ`: also type `<div>` and check that `</div>` is added, press `Enter` between the tags, and run `editor: wrap selections in tag` on a selection.
+- `03-emmet-markup.templ`: also press `Enter` between `<div>` and `</div>`, and run `editor: wrap selections in tag` on a selection.
 - `04-raw-go-blocks.templ`: check whether `{{` stays intact while typing and after save.
 - `05-formatting-blank-lines.templ`: save the file and check whether blank lines are preserved.
 - `06-embedded-languages.templ`: verify embedded CSS, JavaScript, and class expressions still highlight correctly. Bare names in Alpine handler attributes, such as `x-on:change="pick"`, should have function colour, and `x-show="open"` should not. JavaScript after `{{ themeColor }}` should keep its colours, and the JSON script and the `onclick`, `hx-on:click`, and `style` values should be highlighted.
