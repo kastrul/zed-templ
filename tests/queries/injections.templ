@@ -1,0 +1,13 @@
+package main
+
+templ Injections(name string) {
+	<!DOCTYPE html>
+	<!-- odd dashes --->
+	<style>p { color: red; }</style>
+	<script>const o = { a: {{ name }}, b: {{ name }} };</script>
+	<script type="module" { attrs... }>let z = 1;</script>
+	<script type="application/ld+json">{"a": {{ name }}, "b": 1}</script>
+	<script data-type="json">let q = 1;</script>
+	<p onclick="go()" hx-on:click="a()" hx-on--after-request="b()" style="color: red" one-time="x">text</p>
+	<p x-show="open" @click="pick" @input="pick(1)">text</p>
+}

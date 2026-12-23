@@ -33,3 +33,4 @@ jobs:
           for query in ../../languages/templ/*.scm; do
             tree-sitter query "$query" ../../examples/*.templ > /dev/null
           done
+          ../../tests/queries/check.sh

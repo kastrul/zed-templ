@@ -156,6 +156,8 @@
   (self_closing_style_tag)
 ] @tag
 
+(doctype) @tag.doctype
+
 (attribute
   name: (attribute_name) @tag.attribute @attribute)
 

@@ -38,9 +38,11 @@ git -C grammars/templ checkout <commit from extension.toml>
    for q in ../../languages/templ/*.scm; do npx tree-sitter query "$q" ../../examples/*.templ >/dev/null || echo "FAILED: $q"; done
    ```
 
-6. Run `cargo check` from the repository root.
+6. Run `tests/queries/check.sh` from the repository root. After an intended capture change, run it with `--update` and review the diff.
 
-7. Ask the user to verify in Zed. The commands above do not exercise Zed themes, injected-language rendering, or editor behavior.
+7. Run `cargo check` from the repository root.
+
+8. Ask the user to verify in Zed. The commands above do not exercise Zed themes, injected-language rendering, or editor behavior.
 
 ## Manual Verification Targets
 

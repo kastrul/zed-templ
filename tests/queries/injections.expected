@@ -1,0 +1,39 @@
+../../tests/queries/injections.templ
+  pattern: 0
+    capture: 0 - injection.content, start: (4, 1), end: (4, 21), text: `<!-- odd dashes --->`
+  pattern: 4
+    capture: 0 - injection.content, start: (5, 8), end: (5, 25), text: `p { color: red; }`
+  pattern: 2
+    capture: 1 - _tag, start: (6, 1), end: (6, 9), text: `<script>`
+    capture: 0 - injection.content, start: (6, 9), end: (6, 24), text: `const o = { a: `
+    capture: 0 - injection.content, start: (6, 34), end: (6, 39), text: `, b: `
+    capture: 0 - injection.content, start: (6, 49), end: (6, 52), text: ` };`
+  pattern: 2
+    capture: 1 - _tag, start: (7, 1), end: (7, 36), text: `<script type="module" { attrs... }>`
+    capture: 0 - injection.content, start: (7, 36), end: (7, 46), text: `let z = 1;`
+  pattern: 3
+    capture: 1 - _tag, start: (8, 1), end: (8, 36), text: `<script type="application/ld+json">`
+    capture: 0 - injection.content, start: (8, 36), end: (8, 42), text: `{"a": `
+    capture: 0 - injection.content, start: (8, 52), end: (8, 61), text: `, "b": 1}`
+  pattern: 2
+    capture: 1 - _tag, start: (9, 1), end: (9, 26), text: `<script data-type="json">`
+    capture: 0 - injection.content, start: (9, 26), end: (9, 36), text: `let q = 1;`
+  pattern: 7
+    capture: 3 - _name, start: (10, 4), end: (10, 11), text: `onclick`
+    capture: 0 - injection.content, start: (10, 13), end: (10, 17), text: `go()`
+  pattern: 7
+    capture: 3 - _name, start: (10, 19), end: (10, 30), text: `hx-on:click`
+    capture: 0 - injection.content, start: (10, 32), end: (10, 35), text: `a()`
+  pattern: 7
+    capture: 3 - _name, start: (10, 37), end: (10, 57), text: `hx-on--after-request`
+    capture: 0 - injection.content, start: (10, 59), end: (10, 62), text: `b()`
+  pattern: 6
+    capture: 3 - _name, start: (10, 64), end: (10, 69), text: `style`
+    capture: 0 - injection.content, start: (10, 71), end: (10, 81), text: `color: red`
+  pattern: 8
+    capture: 3 - _name, start: (11, 4), end: (11, 10), text: `x-show`
+    capture: 0 - injection.content, start: (11, 12), end: (11, 16), text: `open`
+  pattern: 9
+    capture: 3 - _name, start: (11, 32), end: (11, 38), text: `@input`
+    capture: 0 - injection.content, start: (11, 40), end: (11, 47), text: `pick(1)`
+tag.doctype, start: (3, 1), end: (3, 16), text: `<!DOCTYPE html>`

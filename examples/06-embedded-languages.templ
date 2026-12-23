@@ -9,7 +9,10 @@ templ EmbeddedLanguages(themeColor string) {
 	<script>
 		const label = "templ";
 		console.log(label);
+		const options = { color: {{ themeColor }}, size: 1 };
 	</script>
+	<script type="application/json">{"json": true, "size": 1}</script>
+	<button type="button" onclick="save(1)" hx-on:click="save(2)" style="color: red">Save</button>
 	<div class={ "card rounded-lg p-4" }>
 		<p>Embedded CSS and JavaScript should still highlight correctly.</p>
 	</div>
